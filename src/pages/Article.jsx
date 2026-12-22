@@ -12,7 +12,7 @@ function Block({ block }) {
       return <h3 className="text-base font-semibold text-stone-900 mt-7 mb-3">{block.text}</h3>
     case 'quote':
       return (
-        <blockquote className="border-l-[3px] border-brand-500 pl-5 my-7 font-[family-name:var(--font-display)] text-xl font-normal italic text-stone-500 leading-relaxed">
+        <blockquote className="my-7 font-[family-name:var(--font-display)] text-xl font-semibold text-stone-900 leading-relaxed">
           {block.text}
         </blockquote>
       )
@@ -59,20 +59,18 @@ export default function ArticlePage() {
 
       {/* Back */}
       <Link to="/writing" className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-400 hover:text-stone-700 hover:bg-stone-100 px-3 py-1.5 rounded-lg transition-colors no-underline mb-10">
-        ← All articles
+        All articles
       </Link>
 
       {/* Header */}
       <header className="mb-8">
         <div className="flex items-center gap-2 text-[0.72rem] font-medium text-stone-400 tracking-wide mb-4">
-          <span>{article.date}</span>
-          <span className="text-stone-300">·</span>
-          <span>{article.readTime}</span>
+          <span>{article.date}, {article.readTime}</span>
         </div>
         <h1 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl font-normal tracking-tight leading-tight mb-4">
           {article.title}
         </h1>
-        <p className="text-base text-stone-400 italic leading-relaxed mb-4">{article.preview}</p>
+        <p className="text-base text-stone-500 leading-relaxed mb-4">{article.preview}</p>
         <div className="flex flex-wrap gap-1.5">
           {article.tags.map(t => (
             <span key={t} className="text-[0.68rem] font-medium text-stone-500 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-md">{t}</span>
@@ -94,14 +92,14 @@ export default function ArticlePage() {
         {prev ? (
           <Link to={`/writing/${prev.slug}`}
             className="flex flex-col gap-1 bg-white border border-stone-200 rounded-xl p-4 hover:border-stone-300 hover:bg-stone-50/60 transition-all no-underline text-stone-900">
-            <span className="text-[0.68rem] font-semibold tracking-widest uppercase text-stone-400">← Previous</span>
+            <span className="text-xs font-semibold text-stone-500">Previous</span>
             <span className="font-[family-name:var(--font-display)] text-base font-normal leading-snug">{prev.title}</span>
           </Link>
         ) : <div />}
         {next ? (
           <Link to={`/writing/${next.slug}`}
             className="flex flex-col gap-1 items-end text-right bg-white border border-stone-200 rounded-xl p-4 hover:border-stone-300 hover:bg-stone-50/60 transition-all no-underline text-stone-900">
-            <span className="text-[0.68rem] font-semibold tracking-widest uppercase text-stone-400">Next →</span>
+            <span className="text-xs font-semibold text-stone-500">Next</span>
             <span className="font-[family-name:var(--font-display)] text-base font-normal leading-snug">{next.title}</span>
           </Link>
         ) : <div />}
@@ -113,7 +111,7 @@ export default function ArticlePage() {
         <p className="text-sm text-stone-400 mb-5">I'm currently open to front-end dev and UX/UI roles. Let's chat.</p>
         <a href="mailto:abikilborn@gmail.com"
           className="inline-flex items-center gap-1.5 bg-stone-900 text-stone-50 text-sm font-semibold px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity no-underline">
-          Get in touch →
+          Get in touch
         </a>
       </div>
 

@@ -1,11 +1,11 @@
 // Case study content, rendered by pages/CaseStudy.jsx at /work/:slug
 //
 // Block types:
-//   { type: 'chapter',   number, title, text }
+//   { type: 'chapter',   title, text }
 //   { type: 'compare',   before: img, after: img }
 //   { type: 'changes',   items: [{ title, text }] }
 //   { type: 'showcase',  title, text, main: img, phone: img }
-//   { type: 'feature',   eyebrow, title, text, images: [img] }
+//   { type: 'feature',   title, text, images: [img] }
 //   { type: 'spotlight', img, items: [{ title, text, x?, y? }] }  (x/y add pins)
 //   { type: 'annotated', before: { img, notes: [{ x, y, text }] }, after: {...} }
 //   { type: 'jobs',      title, text?, groups: [{ who, jobs: ['...'] }], note? }

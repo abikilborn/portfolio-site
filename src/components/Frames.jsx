@@ -131,7 +131,7 @@ export function Collage({ back, front, phone, overlay, label, className = '' }) 
   return (
     <div
       role="img" aria-label={label}
-      className={`relative overflow-hidden rounded-2xl border border-stone-200 bg-linear-to-br from-brand-50 via-stone-50 to-stone-100 ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-stone-200 bg-brand-50 ${className}`}
     >
       <img src={back.src} alt="" loading="lazy" className={`${shot} left-[4%] top-[9%] w-[56%] shadow-md opacity-90 transition-transform duration-500 group-hover:-translate-y-1`} />
       <img src={front.src} alt="" loading="lazy" className={`${shot} right-[4%] top-[18%] w-[58%] !border-[1.5px] !border-stone-900 offset-shadow transition-transform duration-500 group-hover:-translate-y-2`} />

@@ -87,7 +87,7 @@ export default function Nav() {
               </SectionLink>
             ))}
             <a href="mailto:abikilborn@gmail.com" className="ml-3 bg-stone-900 text-stone-50 text-[0.85rem] font-semibold px-4 py-2 rounded-xl hover:opacity-85 transition-opacity no-underline">
-              Let's talk →
+              Let's talk
             </a>
           </div>
 
@@ -121,7 +121,7 @@ export default function Nav() {
           className={`absolute top-0 right-0 h-full w-[84%] max-w-[360px] bg-stone-50 flex flex-col transition-[translate,box-shadow] duration-300 ease-out ${open ? 'translate-x-0 shadow-2xl' : 'translate-x-full shadow-none'}`}
         >
           <div className="h-16 px-6 flex items-center justify-between border-b border-stone-200">
-            <span className="text-[0.7rem] font-semibold tracking-[0.1em] uppercase text-stone-400">Menu</span>
+            <span className="text-sm font-semibold text-stone-500">Menu</span>
             <button
               ref={closeBtn}
               onClick={close}
@@ -144,7 +144,6 @@ export default function Nav() {
               <li key={l.hash}>
                 <SectionLink hash={l.hash} isHome={isHome} onClick={(e) => goTo(e, l.hash)} className="flex items-center justify-between px-3 py-3 text-2xl font-semibold tracking-tight text-stone-900 no-underline rounded-lg hover:bg-stone-100">
                   {l.label}
-                  <span className="text-base text-stone-300">→</span>
                 </SectionLink>
               </li>
             ))}
@@ -152,7 +151,7 @@ export default function Nav() {
 
           <div className="mt-auto px-6 pb-8 space-y-3">
             <a href="mailto:abikilborn@gmail.com" className="block text-center bg-stone-900 text-stone-50 text-sm font-semibold py-3 rounded-xl hover:opacity-90 no-underline">
-              Let's talk →
+              Let's talk
             </a>
             <div className="grid grid-cols-3 gap-2">
               {socials.map((s) => (

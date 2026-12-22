@@ -15,7 +15,7 @@ const images = {
   generalSettings: { src: generalSettings, width: 1512, height: 944, url: 'nucleus.app/connect/events/settings', alt: 'New General Settings page with a vertical, grouped side nav and toggle cards for paid events, phone verification, tickets and multiple signups' },
   upgradeModal: { src: upgradeModal, width: 655, height: 567, plain: true, maxWidth: 440, alt: 'Upgrade modal offering VIP Credentialing as a $49 per-event add-on or the $199 per month Pro plan' },
   pageBuilder: { src: pageBuilder, width: 1512, height: 1348, url: 'nucleus.app/connect/events/design', alt: 'Page builder: draggable page sections on the left and a live preview of the registration page on the right' },
-  registrationBefore: { src: registrationBefore, width: 1336, height: 969, url: 'northwind.org/events/community-kickoff-rally', alt: 'Old registration page: a hero photo, placeholder-only inputs and three identical red No, Maybe and Yes buttons' },
+  registrationBefore: { src: registrationBefore, width: 1336, height: 969, url: 'northwind.org/events/community-kickoff-rally', alt: 'Old registration page: a hero photo, a short signup form with No, Maybe and Yes buttons, and event details as text' },
   registrationAfter: { src: registrationAfter, width: 1920, height: 1731, url: 'northwind.org/events/community-kickoff-rally', alt: 'New registration page: branded header over the event photo, the form in a raised card with persistent labels, and an event details sidebar' },
   registrationMobile: { src: registrationMobile, width: 390, height: 2656, alt: 'New registration page on mobile, with the event details card below the form' },
 }
@@ -23,19 +23,18 @@ const images = {
 export default {
   slug: 'event-setup-redesign',
   company: 'Campaign Nucleus',
-  title: 'The event form,',
-  titleAccent: 'built to grow',
+  title: 'Redesigning how organizers',
+  titleAccent: 'create and edit events',
   summary: 'Organizers create an event once, then come back to edit it again and again. The old form was built like a one-time wizard, and it had run out of room. Working closely with our customer support team, I redesigned it end to end: a two-step create flow, settings grouped the way people use them, a drag-and-drop page builder with a live preview, and the product’s first in-app upsell.',
   meta: [
+    { label: 'Company', value: 'Campaign Nucleus' },
     { label: 'Role', value: 'UX/UI Design + Frontend Dev' },
-    { label: 'Scope', value: 'Event creation, settings, page builder, upsell' },
     { label: 'Stack', value: 'Vue 3, Laravel Blade, Tailwind, Figma' },
     { label: 'Year', value: '2026' },
   ],
   card: {
     title: 'Event Form Redesign',
-    badge: 'New · Case study',
-    stat: '32 → 4 inputs · ~⅔ faster to create an event',
+    stat: 'Creating an event went from 32 inputs to 4',
     tags: ['Figma', 'Vue 3', 'Laravel Blade', 'Tailwind'],
     problem: 'A form organizers edit constantly was built like a one-time wizard, with <b>the most-used settings buried in the last step</b> and no room to add new features.',
     solution: 'Designed and built it with our support team’s feedback: <b>a two-step create flow, grouped vertical settings, a live-preview page builder</b>, and our first upsell path.',
@@ -112,11 +111,11 @@ export default {
     },
     {
       type: 'flow',
-      title: 'From a fixed wizard to create-then-edit',
+      title: 'How the event setup flow changed',
       text: 'The old flow asked for everything in a fixed order. The new one gets the event created in two steps, then lets organizers come back to any setting directly.',
       lanes: [
         {
-          label: 'Before · five steps, every time',
+          label: 'Before: organizers went through all five steps in order',
           tone: 'before',
           steps: [
             { title: 'General', text: 'Event info, plus a checklist of 8 features to pick up front' },
@@ -127,7 +126,7 @@ export default {
           ],
         },
         {
-          label: 'After · create fast, edit anytime',
+          label: 'After: organizers create the event first, then change settings when they need to',
           tone: 'after',
           steps: [
             { title: 'Quick create', text: 'Name, start, end and location' },
@@ -136,7 +135,7 @@ export default {
               title: 'Settings, one click away',
               text: 'A vertical nav organizers come back to',
               items: [
-                { label: 'Basic setup · most-used first', flag: true },
+                { label: 'Basic setup (most-used first)', flag: true },
                 { label: 'Template setup' },
                 { label: 'Add-ons (incl. premium)' },
                 { label: 'Features' },
@@ -149,7 +148,7 @@ export default {
       note: 'Recreated for this case study from the old and new flows.',
     },
     {
-      type: 'chapter', number: '01',
+      type: 'chapter',
       title: 'One two-step flow instead of two forms',
       text: 'The original ask was simple: let organizers create an event quickly, without feeling like they have to fill out a whole form. The old answer was a separate “Simple Events” form next to the full wizard. I replaced both with one two-step flow, which kept the quick path and removed a big chunk of duplicate code.',
     },
@@ -158,9 +157,9 @@ export default {
       before: {
         img: images.step1Before,
         notes: [
-          { x: 56, y: 17, text: 'Five fixed steps, even to make one small change.' },
-          { x: 90, y: 44, text: 'Organizers had to pick features before any of them could be set up.' },
-          { x: 42, y: 45, text: 'Name, URL slug and page title all asked for before the event existed.' },
+          { x: 34, y: 17, text: 'The first two steps had 32 inputs between them. This screenshot only shows the first step.' },
+          { x: 67, y: 17, text: 'Five fixed steps, even to make one small change.' },
+          { x: 88, y: 67.5, text: 'It asked for details like a description, tags and categories right away, which was a lot to think about before the event was even created.' },
         ],
       },
       after: {
@@ -169,12 +168,11 @@ export default {
           { x: 77, y: 26, text: 'Reassuring copy: details can be added later, and nothing is permanent.' },
           { x: 78, y: 42, text: 'Only the essentials: name, start, end and location.' },
           { x: 78, y: 60, text: 'Smart default: leave the end empty and the event ends three hours after it starts.' },
-          { x: 58, y: 77, text: 'Multi-day is a link for the few who need it, not a checkbox for everyone.' },
         ],
       },
     },
     {
-      type: 'chapter', number: '02',
+      type: 'chapter',
       title: 'Settings built for coming back',
       text: 'An event gets edited far more often than it gets created, so settings moved from horizontal wizard steps to a vertical side nav. I spent a lot of time in meetings with support mapping how organizers think about their events, and grouped everything to match.',
     },
@@ -191,13 +189,12 @@ export default {
     },
     {
       type: 'feature',
-      eyebrow: 'New revenue',
       title: 'Our first in-app upsell',
       text: 'The product had never sold upgrades inside the app. Now the nav shows every feature and add-on, including ones an organizer’s plan doesn’t include yet. Clicking a premium feature opens an upgrade modal with two clear choices: add it to this event, or unlock everything with the Pro plan.',
       images: [images.upgradeModal],
     },
     {
-      type: 'chapter', number: '03',
+      type: 'chapter',
       title: 'A page builder with a live preview',
       text: 'Not being able to see the page while editing it was one of the biggest complaints about the old form. The new builder shows every change live, with a completely new look for the public page.',
     },
@@ -213,20 +210,20 @@ export default {
       before: {
         img: images.registrationBefore,
         notes: [
-          { x: 50, y: 5, text: 'No header or navigation, so the page felt disconnected from the org’s own site.' },
-          { x: 58, y: 69, text: 'Placeholder-only labels disappear as soon as you start typing.' },
-          { x: 62, y: 91, text: 'Three identical red buttons and no clear primary action.' },
+          { x: 60, y: 70, text: 'Organizers could choose which fields to show, reword a button and change a few colors, but that was about it.' },
+          { x: 62, y: 53, text: 'There was no way to add or rearrange content, so it was hard to make a page feel like the client’s own brand.' },
+          { x: 90, y: 12, text: 'The design had started to show its age.' },
           { x: 88, y: 62, text: 'Event details as a plain stack of text.' },
         ],
       },
       after: {
         img: images.registrationAfter,
         notes: [
-          { x: 40, y: 3, text: 'The org’s branding and navigation sit over the event photo, with a live “Registration open” status.' },
-          { x: 30, y: 29, text: 'Labels stay above each field, with a required-field legend.' },
-          { x: 50, y: 78, text: 'A callout explains phone verification before anyone hits submit.' },
-          { x: 33, y: 83, text: 'One clear Register button.' },
+          { x: 52, y: 12, text: 'Organizers can customize the page so it looks like it belongs to their brand.' },
+          { x: 30, y: 29, text: 'Sections and images can be dragged and dropped into place.' },
+          { x: 50, y: 21, text: 'They can add their own text sections wherever they need to explain something.' },
           { x: 78, y: 28, text: 'Date, doors, location and contact in a scannable, icon-led card.' },
+          { x: 50, y: 78, text: 'The layout is more modern and works much better on phones.' },
         ],
       },
     },
@@ -242,7 +239,7 @@ export default {
     },
     {
       type: 'build',
-      title: 'Built to be maintained, not just shipped',
+      title: 'Built to be maintained',
       text: 'The public pages are Laravel Blade; the create flow, settings and builder are Vue 3 + Tailwind. Designing it myself meant I could plan the code structure while I was still in Figma, so the new form shipped on a cleaner foundation instead of on top of the old one.',
       points: [
         { title: 'Slimmer codebase', text: 'Removed the separate “Simple Events” form and its code paths, leaving one create flow to build on, test and maintain.' },
@@ -257,7 +254,7 @@ export default {
 
   results: {
     title: 'A form that can grow without getting harder to use.',
-    stat: { value: '32 → 4', label: 'inputs to create an event', text: 'The old wizard had 32 inputs in its first two steps; the new flow needs 4 fields. By my estimate, that makes creating an event about two-thirds faster.' },
+    stat: { value: '32 to 4', label: 'inputs to create an event', text: 'The old wizard had 32 inputs in its first two steps; the new flow needs 4 fields. By my estimate, that makes creating an event about two-thirds faster.' },
     items: [
       { title: 'One create flow', text: 'Replaced both the five-step wizard and “Simple Events,” with a lot less code to maintain.' },
       { title: 'First in-app upsell', text: 'Premium features are visible and one click from an upgrade, a new revenue path.' },

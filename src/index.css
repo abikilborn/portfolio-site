@@ -42,58 +42,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Reveal animation utility */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hero entrance animations */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-rise-1 { opacity: 0; animation: rise 0.55s ease forwards 0.05s; }
-.animate-rise-2 { opacity: 0; animation: rise 0.55s ease forwards 0.15s; }
-.animate-rise-3 { opacity: 0; animation: rise 0.55s ease forwards 0.25s; }
-.animate-rise-4 { opacity: 0; animation: rise 0.55s ease forwards 0.35s; }
-.animate-rise-5 { opacity: 0; animation: rise 0.55s ease forwards 0.45s; }
-
-/* Marquee */
+/* Skills marquee */
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 70s linear infinite;
 }
-
-/* Dot blink */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.3; }
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
-.animate-blink {
-  animation: blink 2s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 /* Manrope headings: tight and heavy */
 [class*="--font-display"] {
   letter-spacing: -0.03em;
   font-weight: 700;
-}
-
-/* Highlighter swipe behind accent words */
-.hl {
-  background: linear-gradient(transparent 64%, var(--color-brand-100) 64%);
-  padding: 0 0.05em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 /* Hard offset shadow used on featured screenshots */

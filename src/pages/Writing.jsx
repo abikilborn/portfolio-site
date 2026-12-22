@@ -1,27 +1,23 @@
 import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import { articles } from '../data/articles'
-import useReveal from '../hooks/useReveal'
 
 export default function WritingPage() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
-  const h = useReveal()
-  const g = useReveal(100)
 
   return (
     <main className="max-w-[760px] mx-auto px-6 md:px-8 pt-32 pb-20">
 
-      <div ref={h} className="reveal mb-12">
-        <p className="text-[0.7rem] font-semibold tracking-[0.1em] uppercase text-stone-400 mb-2">Writing</p>
+      <div className="mb-12">
         <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl font-normal tracking-tight mb-4">
-          Thinking out <em className="hl text-brand-600">loud</em>
+          Thinking out loud
         </h1>
         <p className="text-stone-500 text-base leading-relaxed max-w-lg">
-          I write about front-end craft, UX, and working well in teams. Real takes from 6 years in the field — no fluff.
+          I write about front-end craft, UX, and working well in teams.
         </p>
       </div>
 
-      <div ref={g} className="reveal border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-200">
+      <div className="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-200">
         {articles.map((article) => (
           <Link
             key={article.slug}
@@ -30,9 +26,7 @@ export default function WritingPage() {
           >
             <div className="flex-1">
               <div className="flex items-center gap-2 text-[0.72rem] font-medium text-stone-400 tracking-wide mb-2">
-                <span>{article.date}</span>
-                <span className="text-stone-300">·</span>
-                <span>{article.readTime}</span>
+                <span>{article.date}, {article.readTime}</span>
               </div>
               <h2 className="font-[family-name:var(--font-display)] text-xl font-normal tracking-tight leading-snug mb-2 group-hover:text-brand-600 transition-colors">
                 {article.title}
@@ -44,7 +38,6 @@ export default function WritingPage() {
                 ))}
               </div>
             </div>
-            <span className="text-xl text-brand-500 opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0">→</span>
           </Link>
         ))}
       </div>

@@ -11,12 +11,12 @@ const images = {
 export default {
   slug: 'events-redesign',
   company: 'Campaign Nucleus',
-  title: 'The event dashboard,',
-  titleAccent: 'showing what matters',
+  title: 'Redesigning the dashboard',
+  titleAccent: 'organizers use to track events',
   summary: 'The event overview is where organizers check how their event is doing. After a lot of conversations with our customer reps about what users actually care about (and what they don’t), I redesigned it to put the right information up front: relevant graphs, clearer labels, and no more digging through menus to see what’s turned on.',
   meta: [
+    { label: 'Company', value: 'Campaign Nucleus' },
     { label: 'Role', value: 'UX/UI Design + Frontend Dev' },
-    { label: 'Scope', value: 'Event overview dashboard and its sub-pages' },
     { label: 'Stack', value: 'Vue 3, Tailwind, Figma' },
     { label: 'Year', value: '2026' },
   ],
@@ -36,7 +36,6 @@ export default {
 
   card: {
     title: 'Event Dashboard Redesign',
-    badge: 'Case study',
     tags: ['Figma', 'Vue 3', 'Tailwind'],
     problem: 'Organizers had <b>eight equally weighted numbers and a wall of links</b>, and had to go digging through menus to find basic details about their own event.',
     solution: 'Designed and built it around what customers actually care about: <b>relevant graphs, regrouped info and clearer labels</b>, with every sub-page rebuilt on shared components.',
@@ -49,6 +48,7 @@ export default {
       {
         label: 'What organizers saw',
         items: [
+          'Analytics shown as plain numbers and text, with no charts, so the page read like a wall of text that was hard to make sense of',
           'Eight stat tiles with equal weight, so nothing stood out',
           'Five link fields stacked in a column, taking up a third of the page',
           'Labels that didn’t explain what the numbers meant',
@@ -59,7 +59,6 @@ export default {
         items: [
           'How signups were trending over time, and where they came from',
           'Which features were turned on, which meant going to Edit > Features',
-          'An obvious way to edit the event or open the live page',
         ],
       },
     ],
@@ -76,7 +75,6 @@ export default {
             'When my event is coming up, I want to know at a glance if signups are on track.',
             'When I’m promoting it, I want to see which channels are actually bringing people in.',
             'When I share it, I want the link or QR code in one click.',
-            'When something needs to change, I want to get to the editor without hunting for it.',
             'I want to know what’s turned on for this event without opening the editor.',
           ],
         },
@@ -84,8 +82,8 @@ export default {
       note: 'Framed from regular conversations with our customer reps about what organizers use and ignore.',
     },
     {
-      type: 'chapter', number: '01',
-      title: 'Built around what users actually care about',
+      type: 'chapter',
+      title: 'Deciding what to show on the dashboard',
       text: 'I met regularly with our customer reps to learn which numbers organizers use and which ones they ignore. That shaped every decision: what to show, what to rename, what to group together and what to drop.',
     },
     {
@@ -93,7 +91,6 @@ export default {
       before: {
         img: images.overviewBefore,
         notes: [
-          { x: 52, y: 20, text: 'No obvious way to edit the event or open the live page.' },
           { x: 47, y: 44, text: 'Only totals, with no trend over time or target to compare against.' },
           { x: 76, y: 56, text: 'Eight tiles with equal weight, so nothing stood out.' },
           { x: 33, y: 62, text: 'Five link fields stacked in a column, taking up a third of the page.' },
@@ -102,7 +99,7 @@ export default {
       after: {
         img: images.overviewAfter,
         notes: [
-          { x: 69, y: 11, text: 'View live page and Edit event details right in the header.' },
+          { x: 69, y: 11, text: 'A View live page button right in the header.' },
           { x: 47, y: 23, text: 'Four KPIs with trends and context, like “of 300 target.”' },
           { x: 31, y: 32, text: 'Signups over time, with page views overlaid so a spike has context.' },
           { x: 31, y: 57, text: 'Traffic sources by UTM, state, device and referrer.' },
@@ -120,7 +117,6 @@ export default {
         { q: 'Where are signups coming from?', before: 'Not on the overview', after: 'Traffic sources card: UTM, state, device and referrer' },
         { q: 'What’s turned on for this event?', before: 'Edit > Features', after: 'Event features card on the overview' },
         { q: 'How do I share it?', before: 'Five separate link fields and a QR code at the bottom', after: 'One Share & links card with live link, preview link and QR code' },
-        { q: 'How do I change something?', before: 'No edit action on the page', after: 'Edit event details button in the header' },
         { q: 'Who just registered?', before: 'Not on the overview', after: 'Recent registrations with Verified, Checked in and Incomplete badges' },
       ],
     },
@@ -133,25 +129,15 @@ export default {
         { title: 'One sharing card', why: 'Five separate link fields took a third of the page for a task that usually needs one link or a QR code.', instead: 'a field per link, stacked down the side.' },
       ],
     },
-    {
-      type: 'build',
-      title: 'Uniform on the surface and underneath',
-      text: 'The redesign went past the overview. Every tab under the dashboard, from Signups to Communications, got the same treatment in code, built in Vue 3 + Tailwind straight from my Figma designs.',
-      points: [
-        { title: 'Shared components', text: 'Every sub-page is rebuilt on one shared section component with grid and stacked layouts, instead of one-off markup per tab.' },
-        { title: 'Consistent validation', text: 'Forms across the dashboard moved to updated input and validation libraries, so every field validates the same way.' },
-        { title: 'Slimmer codebase', text: 'Replacing one-off tab layouts with shared components cut duplicate markup across the dashboard.' },
-        { title: 'Design to code', text: 'Built directly from my Figma designs with the product’s current colors and components, so what shipped matches what was designed.' },
-      ],
-    },
   ],
 
   results: {
-    title: 'The answers organizers need, right where they look.',
+    title: 'What changed for organizers',
     items: [
-      { title: 'Relevant, not exhaustive', text: 'Four KPIs with trends instead of eight tiles of equal weight.' },
-      { title: 'Less hunting', text: 'Key details and enabled features are up front, so organizers don’t have to dig through menus or ask support where things are.' },
-      { title: 'Consistent sub-pages', text: 'Every section under the dashboard looks and validates the same way.' },
+      { title: 'Signups and traffic shown as graphs', text: 'Signups and page views are charted over time and traffic sources have their own bar chart, so organizers can see how an event is trending. The four KPIs above them show a trend or a target instead of only a total.' },
+      { title: 'Easier to find things', text: 'Key details and enabled features are up front, so organizers don’t have to dig through menus or ask support where things are.' },
+      { title: 'Consistent sub-pages', text: 'Every section under the dashboard now has the same look.' },
+      { title: 'An updated look', text: 'The whole dashboard has a fresher, more modern design, with related information grouped together.' },
     ],
   },
 }

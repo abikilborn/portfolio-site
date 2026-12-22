@@ -6,7 +6,7 @@ export default function Footer() {
       <Link to="/" className="font-[family-name:var(--font-display)] text-stone-400 no-underline text-base">
         Abi <span className="text-brand-600">Kilborn</span>
       </Link>
-      <p className="text-xs text-stone-400">Front-End Developer & UX/UI Designer · Colorado</p>
+      <p className="text-xs text-stone-400">Front-End Developer & UX/UI Designer in Colorado</p>
       <p className="text-xs text-stone-400">© {new Date().getFullYear()}</p>
     </footer>
   )
