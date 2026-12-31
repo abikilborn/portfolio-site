@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Tape } from '@/components/TapedPrint'
 
 // Full-size image overlay, closes on Esc or click
 function Lightbox({ img, onClose }) {
@@ -68,17 +69,11 @@ export function Pins({ pins, tone = 'after' }) {
   ))
 }
 
-export function BrowserFrame({ img, pins, tone, className = '' }) {
+// Full screenshots, shown as straight prints so the pins stay readable
+export function BrowserFrame({ img, pins, tone, tapeColor, className = '' }) {
   return (
-    <figure className={`bg-white border border-stone-200 rounded-xl overflow-hidden shadow-sm ${className}`}>
-      <div className="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center gap-1.5">
-        <span className="w-2 h-2 rounded-full bg-stone-300" />
-        <span className="w-2 h-2 rounded-full bg-stone-300" />
-        <span className="w-2 h-2 rounded-full bg-stone-300" />
-        <div className="flex-1 h-4 bg-white border border-stone-200 rounded mx-2 px-2 text-[0.6rem] leading-[0.9rem] text-stone-400 truncate">
-          {img.url}
-        </div>
-      </div>
+    <figure className={`photo-print relative bg-white p-2 sm:p-2.5 ${className}`}>
+      {tapeColor && <Tape tapeColor={tapeColor} className="left-[40%] z-20" />}
       <div className="relative">
         <ZoomImg img={img} />
         {pins && <Pins pins={pins} tone={tone} />}
@@ -121,29 +116,5 @@ export function PhoneFrame({ img, className = '' }) {
       </div>
       {open && <Lightbox img={img} onClose={() => setOpen(false)} />}
     </figure>
-  )
-}
-
-// Overlapping screenshots for cards and the case study hero.
-// Pass `phone` for a mobile screen, or `overlay` for a floating component.
-export function Collage({ back, front, phone, overlay, label, className = '' }) {
-  const shot = 'absolute rounded-lg border border-stone-200/80 bg-white overflow-hidden'
-  return (
-    <div
-      role="img" aria-label={label}
-      className={`relative overflow-hidden rounded-2xl border border-stone-200 bg-brand-50 ${className}`}
-    >
-      <img src={back.src} alt="" loading="lazy" className={`${shot} left-[4%] top-[9%] w-[56%] shadow-md opacity-90 transition-transform duration-500 group-hover:-translate-y-1`} />
-      <img src={front.src} alt="" loading="lazy" className={`${shot} right-[4%] top-[18%] w-[58%] !border-[1.5px] !border-stone-900 offset-shadow transition-transform duration-500 group-hover:-translate-y-2`} />
-      {phone && (
-        // Image is absolute so Safari can't stretch the phone to the screenshot's full height
-        <div className="absolute left-[9%] top-[38%] w-[15%] aspect-[9/19] rounded-[14%/7%] border-[3px] sm:border-[5px] border-stone-900 bg-white overflow-hidden shadow-2xl transition-transform duration-500 group-hover:-translate-y-3">
-          <img src={phone.src} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
-        </div>
-      )}
-      {overlay && (
-        <img src={overlay.src} alt="" loading="lazy" className="absolute left-[5%] bottom-[8%] w-[46%] drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-3" />
-      )}
-    </div>
   )
 }

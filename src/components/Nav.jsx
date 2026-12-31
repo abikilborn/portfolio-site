@@ -25,6 +25,8 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  // Arcto's blue header needs a solid nav behind the links
+  const needsSolidNav = scrolled || pathname === '/work/arcto'
   const menuBtn = useRef(null)
   const closeBtn = useRef(null)
 
@@ -72,7 +74,7 @@ export default function Nav() {
 
   return (
     <>
-      <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? 'bg-stone-50/85 backdrop-blur-md border-b border-stone-200' : 'bg-transparent border-b border-transparent'}`}>
+      <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${needsSolidNav ? 'bg-stone-50/95 backdrop-blur-md border-b border-stone-200' : 'bg-transparent border-b border-transparent'}`}>
         <div className="max-w-[1100px] mx-auto h-16 px-6 md:px-8 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 no-underline text-stone-900">
             <span className="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-[0.72rem] font-bold tracking-tight">AK</span>

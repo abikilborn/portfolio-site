@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import WritingPage from './pages/Writing'
 import ArticlePage from './pages/Article'
 import CaseStudyPage from './pages/CaseStudy'
+import ArctoPage from '@/pages/Arcto'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/"              element={<Home />} />
         <Route path="/writing"       element={<WritingPage />} />
         <Route path="/writing/:slug" element={<ArticlePage />} />
+        <Route path="/work/arcto"    element={<ArctoPage />} />
         <Route path="/work/:slug"    element={<CaseStudyPage />} />
       </Routes>
       <Footer />
