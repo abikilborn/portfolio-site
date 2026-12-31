@@ -3,6 +3,7 @@
 import quickCreate from '../../assets/imgs/forms/quick-create.webp'
 import step1Before from '../../assets/imgs/forms/before-step1-general.webp'
 import generalSettings from '../../assets/imgs/forms/after-general-settings.webp'
+import enhanceCard from '../../assets/imgs/forms/enhance-card.webp'
 import upgradeModal from '../../assets/imgs/forms/upgrade-modal.webp'
 import pageBuilder from '../../assets/imgs/events/page-builder.webp'
 import registrationBefore from '../../assets/imgs/events/registration-before.webp'
@@ -13,6 +14,7 @@ const images = {
   step1Before: { src: step1Before, width: 1341, height: 989, url: 'nucleus.app/connect/events/create', alt: 'Old create form, step 1 of 5: event info fields next to a checklist of eight features to pick up front' },
   quickCreate: { src: quickCreate, width: 1512, height: 1067, url: 'nucleus.app/connect/events/create', alt: 'New create screen: “Let’s set up your event” with name, start, end and location fields' },
   generalSettings: { src: generalSettings, width: 1512, height: 944, url: 'nucleus.app/connect/events/settings', alt: 'New General Settings page with a vertical, grouped side nav and toggle cards for paid events, phone verification, tickets and multiple signups' },
+  enhanceCard: { src: enhanceCard, width: 715, height: 223, maxWidth: 715, alt: 'Card shown after an event is created, with links to date and location details, features, registration and branding, and notifications' },
   upgradeModal: { src: upgradeModal, width: 655, height: 567, plain: true, maxWidth: 440, alt: 'Upgrade modal offering VIP Credentialing as a $49 per-event add-on or the $199 per month Pro plan' },
   pageBuilder: { src: pageBuilder, width: 1512, height: 1348, url: 'nucleus.app/connect/events/design', alt: 'Page builder: draggable page sections on the left and a live preview of the registration page on the right' },
   registrationBefore: { src: registrationBefore, width: 1336, height: 969, url: 'northwind.org/events/community-kickoff-rally', alt: 'Old registration page: a hero photo, a short signup form with No, Maybe and Yes buttons, and event details as text' },
@@ -157,19 +159,25 @@ export default {
       before: {
         img: images.step1Before,
         notes: [
-          { x: 34, y: 17, text: 'The first two steps had 32 inputs between them. This screenshot only shows the first step.' },
-          { x: 67, y: 17, text: 'Five fixed steps, even to make one small change.' },
-          { x: 88, y: 67.5, text: 'It asked for details like a description, tags and categories right away, which was a lot to think about before the event was even created.' },
+          { x: 34, y: 26, text: 'The first two steps had 32 inputs between them. This screenshot only shows the first step.' },
+          { x: 97.4, y: 14, text: 'Five fixed steps, even to make one small change.' },
+          { x: 83, y: 67.5, text: 'It asked for details like a description, tags and categories right away, which was a lot to think about before the event was even created.' },
         ],
       },
       after: {
         img: images.quickCreate,
         notes: [
-          { x: 77, y: 26, text: 'Reassuring copy: details can be added later, and nothing is permanent.' },
-          { x: 78, y: 42, text: 'Only the essentials: name, start, end and location.' },
-          { x: 78, y: 60, text: 'Smart default: leave the end empty and the event ends three hours after it starts.' },
+          { x: 74, y: 30, text: 'Reassuring copy: details can be added later, and nothing is permanent.' },
+          { x: 77.8, y: 43, text: 'Only the essentials: name, start, end and location.' },
+          { x: 58, y: 63.6, text: 'Smart default: leave the end empty and the event ends three hours after it starts.' },
         ],
       },
+    },
+    {
+      type: 'feature',
+      title: 'What they see after creating it',
+      text: 'Once the event exists, a card points organizers to everything else they might want to set up. All of it is optional, and they can come back to it whenever they’re ready.',
+      images: [images.enhanceCard],
     },
     {
       type: 'chapter',
@@ -180,11 +188,11 @@ export default {
       type: 'spotlight',
       img: images.generalSettings,
       items: [
-        { x: 24, y: 62, title: 'Vertical navigation', text: 'Every section is one click away while editing, instead of behind a row of wizard steps.' },
-        { x: 29, y: 21, title: 'Most-used settings first', text: 'Support told us which settings organizers change most. Those moved from the last step to the top.' },
-        { x: 29, y: 32.5, title: 'Collapsible sections', text: 'Groups like Template Design and Advanced Settings expand in place, so you can see exactly which section you need.' },
-        { x: 88, y: 55, title: 'Grouped fields', text: 'Related settings sit together, like the verification note right under phone verification.' },
-        { x: 29, y: 43.5, title: 'Features and add-ons on the side', text: 'Every feature has its own spot in the nav, so new ones don’t make the form longer.' },
+        { x: 28.9, y: 14.5, title: 'Vertical navigation', text: 'Every section is one click away while editing, instead of behind a row of wizard steps.' },
+        { x: 28.9, y: 21.6, title: 'Most-used settings first', text: 'Support told us which settings organizers change most. Those moved from the last step to the top.' },
+        { x: 28.9, y: 32.6, title: 'Collapsible sections', text: 'Groups like Template Design and Advanced Settings expand in place, so you can see exactly which section you need.' },
+        { x: 58.5, y: 52.6, title: 'Grouped fields', text: 'Related settings sit together, like the verification note right under phone verification.' },
+        { x: 28.9, y: 43.5, title: 'Features and add-ons on the side', text: 'Every feature has its own spot in the nav, so new ones don’t make the form longer.' },
       ],
     },
     {
@@ -210,20 +218,20 @@ export default {
       before: {
         img: images.registrationBefore,
         notes: [
-          { x: 60, y: 70, text: 'Organizers could choose which fields to show, reword a button and change a few colors, but that was about it.' },
-          { x: 62, y: 53, text: 'There was no way to add or rearrange content, so it was hard to make a page feel like the client’s own brand.' },
+          { x: 67, y: 69.5, text: 'Organizers could choose which fields to show, reword a button and change a few colors, but that was about it.' },
+          { x: 59, y: 59.6, text: 'There was no way to add or rearrange content, so it was hard to make a page feel like the client’s own brand.' },
           { x: 90, y: 12, text: 'The design had started to show its age.' },
-          { x: 88, y: 62, text: 'Event details as a plain stack of text.' },
+          { x: 87, y: 49, text: 'Event details as a plain stack of text.' },
         ],
       },
       after: {
         img: images.registrationAfter,
         notes: [
-          { x: 52, y: 12, text: 'Organizers can customize the page so it looks like it belongs to their brand.' },
-          { x: 30, y: 29, text: 'Sections and images can be dragged and dropped into place.' },
-          { x: 50, y: 21, text: 'They can add their own text sections wherever they need to explain something.' },
-          { x: 78, y: 28, text: 'Date, doors, location and contact in a scannable, icon-led card.' },
-          { x: 50, y: 78, text: 'The layout is more modern and works much better on phones.' },
+          { x: 31, y: 2.4, text: 'Organizers can customize the page so it looks like it belongs to their brand.' },
+          { x: 55.8, y: 19, text: 'Sections and images can be dragged and dropped into place.' },
+          { x: 54, y: 24.5, text: 'They can add their own text sections wherever they need to explain something.' },
+          { x: 68, y: 20.4, text: 'Date, doors, location and contact in a scannable, icon-led card.' },
+          { x: 32.5, y: 82.9, text: 'The layout is more modern and works much better on phones.' },
         ],
       },
     },

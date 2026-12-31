@@ -1,3 +1,5 @@
+import ZoomImage from '@/components/ZoomImage'
+
 export const tapeColors = {
   yellow: 'bg-[#ffc740]/90',
   pink: 'bg-[#ff9278]/90',
@@ -13,11 +15,13 @@ export function HandNote({ children, className = '' }) {
 }
 
 // A tilted photo print that straightens on hover.
-// imageRatio crops tall screenshots from the top.
-export default function TapedPrint({ imageSrc, altText, tiltAngle = 0, tapeColor, captionText, imageRatio, className = '' }) {
+// imageRatio crops tall screenshots from the top. canEnlarge opens it full size.
+export default function TapedPrint({ imageSrc, altText, tiltAngle = 0, tapeColor, captionText, imageRatio, canEnlarge = false, className = '' }) {
   return (
     <figure className={`taped-print bg-white p-2 sm:p-2.5 ${className}`} style={{ '--tilt-angle': `${tiltAngle}deg` }}>
-      <img src={imageSrc} alt={altText} className="block w-full h-auto object-cover object-top" style={{ aspectRatio: imageRatio }} />
+      {canEnlarge
+        ? <ZoomImage img={{ src: imageSrc, alt: altText }} />
+        : <img src={imageSrc} alt={altText} className="block w-full h-auto object-cover object-top" style={{ aspectRatio: imageRatio }} />}
       {captionText && (
         <figcaption className="font-[family-name:var(--font-hand)] text-[1.6rem] leading-[1.05] text-stone-900 px-1 pt-2.5 pb-0.5">{captionText}</figcaption>
       )}

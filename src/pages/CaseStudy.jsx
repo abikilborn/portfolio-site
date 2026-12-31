@@ -98,16 +98,16 @@ function Feature({ title, text, images }) {
 
 function Spotlight({ img, items }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+    <div>
       <BrowserFrame
         img={img}
         pins={items.every((it) => it.x != null) ? items : null}
         tapeColor="yellow"
       />
-      <ol className="divide-y divide-stone-200 border-y border-stone-200">
+      <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
         {items.map((item, i) => (
-          <li key={item.title} className="flex gap-3.5 py-4">
-            <span className="shrink-0 mt-0.5 w-6 h-6 rounded-md bg-brand-50 text-brand-600 text-[0.7rem] font-bold flex items-center justify-center">{i + 1}</span>
+          <li key={item.title} className="flex gap-3">
+            <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-brand-600 text-white text-[0.65rem] font-bold flex items-center justify-center">{i + 1}</span>
             <div>
               <h3 className="text-[0.95rem] font-semibold text-stone-900 mb-1">{item.title}</h3>
               <p className="text-[0.98rem] text-stone-600 leading-relaxed">{item.text}</p>
@@ -196,7 +196,7 @@ function Build({ title, text, points }) {
 function NoteList({ notes, tone }) {
   const dot = tone === 'before' ? 'bg-red-500' : 'bg-brand-600'
   return (
-    <ol className="mt-4 space-y-2.5">
+    <ol className="mt-5 space-y-2.5">
       {notes.map((n, i) => (
         <li key={n.text} className="flex gap-3 text-[0.98rem] text-stone-600 leading-relaxed">
           <span className={`shrink-0 mt-px w-5 h-5 rounded-full ${dot} text-white text-[0.65rem] font-bold flex items-center justify-center`}>{i + 1}</span>
@@ -210,15 +210,15 @@ function NoteList({ notes, tone }) {
 // Before/after with numbered markers on both screenshots
 function Annotated({ before, after }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
       <div>
         <HandNote className="text-3xl text-stone-700 mb-5">before</HandNote>
-        <BrowserFrame img={before.img} pins={before.notes} tone="before" tapeColor="pink" />
+        <BrowserFrame img={before.img} pins={before.notes} smallPins tone="before" tapeColor="pink" />
         <NoteList notes={before.notes} tone="before" />
       </div>
       <div>
         <HandNote className="text-3xl text-brand-700 mb-5">after</HandNote>
-        <BrowserFrame img={after.img} pins={after.notes} tone="after" tapeColor="yellow" />
+        <BrowserFrame img={after.img} pins={after.notes} smallPins tone="after" tapeColor="yellow" />
         <NoteList notes={after.notes} tone="after" />
       </div>
     </div>

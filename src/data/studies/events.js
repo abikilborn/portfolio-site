@@ -5,7 +5,7 @@ import overviewAfter from '../../assets/imgs/events/overview-after.webp'
 
 const images = {
   overviewBefore: { src: overviewBefore, width: 1272, height: 1169, url: 'nucleus.app/connect/events/show', alt: 'Old event overview: a column of five link fields next to eight equally weighted stat tiles' },
-  overviewAfter: { src: overviewAfter, width: 1512, height: 1726, url: 'nucleus.app/connect/events/overview', alt: 'New event overview: header with actions, four KPI cards, a signups chart, traffic sources, share links, enabled features and recent registrations' },
+  overviewAfter: { src: overviewAfter, width: 1512, height: 1732, url: 'nucleus.app/connect/events/overview', alt: 'New event overview: header with actions, four KPI cards, a signups chart, where signups are coming from, share links, enabled features and recent signups' },
 }
 
 export default {
@@ -91,20 +91,20 @@ export default {
       before: {
         img: images.overviewBefore,
         notes: [
-          { x: 47, y: 44, text: 'Only totals, with no trend over time or target to compare against.' },
-          { x: 76, y: 56, text: 'Eight tiles with equal weight, so nothing stood out.' },
-          { x: 33, y: 62, text: 'Five link fields stacked in a column, taking up a third of the page.' },
+          { x: 60, y: 43.3, text: 'Only totals, with no trend over time or target to compare against.' },
+          { x: 88, y: 58.6, text: 'Eight tiles with equal weight, so nothing stood out.' },
+          { x: 36, y: 43, text: 'Five link fields stacked in a column, taking up a third of the page.' },
         ],
       },
       after: {
         img: images.overviewAfter,
         notes: [
-          { x: 69, y: 11, text: 'A View live page button right in the header.' },
-          { x: 47, y: 23, text: 'Four KPIs with trends and context, like “of 300 target.”' },
-          { x: 31, y: 32, text: 'Signups over time, with page views overlaid so a spike has context.' },
-          { x: 31, y: 57, text: 'Traffic sources by UTM, state, device and referrer.' },
-          { x: 76, y: 32, text: 'Live link, preview link and QR code in one sharing card.' },
-          { x: 76, y: 58, text: 'Which features are on, at a glance.' },
+          { x: 76.7, y: 10.8, text: 'A View live button right in the header.' },
+          { x: 26.1, y: 26.1, text: 'Four KPIs with trends and context, like “of 300 goal.”' },
+          { x: 31.1, y: 32.1, text: 'Signups over time, with page views overlaid so a spike has context.' },
+          { x: 39.6, y: 57.3, text: 'Where signups come from, by UTM, state, device and referrer.' },
+          { x: 90.6, y: 32.1, text: 'Live link, preview link and QR code in one sharing card.' },
+          { x: 78.4, y: 58.2, text: 'Which features are on, at a glance.' },
         ],
       },
     },
@@ -113,18 +113,18 @@ export default {
       title: 'Where the answers live now',
       text: 'I mapped the questions organizers bring to this page against where the old design put the answer.',
       items: [
-        { q: 'Are signups on track?', before: 'A total signups tile with no target or trend', after: 'Total Signups KPI with target and % change, plus a 14-day chart' },
-        { q: 'Where are signups coming from?', before: 'Not on the overview', after: 'Traffic sources card: UTM, state, device and referrer' },
-        { q: 'What’s turned on for this event?', before: 'Edit > Features', after: 'Event features card on the overview' },
+        { q: 'Are signups on track?', before: 'A total signups tile with no target or trend', after: 'Total Signups KPI with a goal and % change, plus a 14-day chart' },
+        { q: 'Where are signups coming from?', before: 'Not on the overview', after: 'At a glance card: UTM, state, device and referrer' },
+        { q: 'What’s turned on for this event?', before: 'Edit > Features', after: 'Features card on the overview' },
         { q: 'How do I share it?', before: 'Five separate link fields and a QR code at the bottom', after: 'One Share & links card with live link, preview link and QR code' },
-        { q: 'Who just registered?', before: 'Not on the overview', after: 'Recent registrations with Verified, Checked in and Incomplete badges' },
+        { q: 'Who just registered?', before: 'Not on the overview', after: 'Recent signups with Verified, Checked in and Incomplete badges' },
       ],
     },
     {
       type: 'decisions',
       items: [
         { title: 'Four KPIs instead of eight tiles', why: 'When everything has equal weight, nothing stands out. Customer reps told us which numbers organizers actually check, so those got the top row.', instead: 'giving every stat its own tile.' },
-        { title: 'Context on every number', why: '“271” means little on its own. “271 of 300 target, +25%” tells you whether you’re on track.', instead: 'raw totals with no comparison.' },
+        { title: 'Context on every number', why: '“271” means little on its own. “271 of 300 goal, +25%” tells you whether you’re on track.', instead: 'raw totals with no comparison.' },
         { title: 'Feature status on the overview', why: 'Organizers were opening Edit > Features just to check what was on.', instead: 'keeping feature status inside the edit flow only.' },
         { title: 'One sharing card', why: 'Five separate link fields took a third of the page for a task that usually needs one link or a QR code.', instead: 'a field per link, stacked down the side.' },
       ],
@@ -134,7 +134,7 @@ export default {
   results: {
     title: 'What changed for organizers',
     items: [
-      { title: 'Signups and traffic shown as graphs', text: 'Signups and page views are charted over time and traffic sources have their own bar chart, so organizers can see how an event is trending. The four KPIs above them show a trend or a target instead of only a total.' },
+      { title: 'Signups and traffic shown as graphs', text: 'Signups and page views are charted over time and where signups come from has its own bar chart, so organizers can see how an event is trending. The four KPIs above them show a trend or a goal instead of only a total.' },
       { title: 'Easier to find things', text: 'Key details and enabled features are up front, so organizers don’t have to dig through menus or ask support where things are.' },
       { title: 'Consistent sub-pages', text: 'Every section under the dashboard now has the same look.' },
       { title: 'An updated look', text: 'The whole dashboard has a fresher, more modern design, with related information grouped together.' },

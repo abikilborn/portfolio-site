@@ -1,9 +1,14 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import CaseStudyFooter from '@/components/CaseStudyFooter'
+import { BrowserFrame } from '@/components/Frames'
 import TapedPrint, { HandNote } from '@/components/TapedPrint'
 import arctoLogo from '@/assets/imgs/arcto/logo.png'
 import reviewShot from '@/assets/imgs/arcto/review-screen.webp'
+import reviewOptions from '@/assets/imgs/arcto/review-options.webp'
+import clientPortal from '@/assets/imgs/arcto/client-portal.webp'
+import dashboardShot from '@/assets/imgs/arcto/dashboard.webp'
+import roundsShot from '@/assets/imgs/arcto/rounds.webp'
 import posterImage from '@/assets/imgs/arcto/poster.webp'
 import requestForm from '@/assets/imgs/arcto/request-form.webp'
 import requestInbox from '@/assets/imgs/arcto/request-inbox.webp'
@@ -32,21 +37,21 @@ export default function ArctoPage() {
 
   return (
     <main className="overflow-hidden">
-      <section className="relative bg-[#3156ff] text-white">
-        <div className={`${pageWrap} pt-28 md:pt-32 pb-24 md:pb-30`}>
-          <Link to="/#projects" className="inline-block py-2 mb-6 font-semibold text-white underline underline-offset-4">All work</Link>
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.45fr] gap-12 lg:gap-16 items-center">
+      <section className="relative bg-white">
+        <div className={`${pageWrap} pt-28 md:pt-32 pb-20 md:pb-24`}>
+          <Link to="/#projects" className="inline-block py-2 mb-6 font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-900">All work</Link>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12 lg:gap-14 items-center">
             <div>
-              <span className="inline-block bg-white rounded-[22px] px-4.5 pt-3.5 pb-3 -rotate-4 shadow-lg mb-8">
+              <span className="inline-block bg-white rounded-[22px] px-4.5 pt-3.5 pb-3 -rotate-4 shadow-lg ring-1 ring-stone-200 mb-8">
                 <img src={arctoLogo} alt="Arcto" className="block w-23 h-auto" />
               </span>
               <h1 className="font-[family-name:var(--font-display)] text-[2.1rem] md:text-5xl leading-[1.08] text-balance mb-6">I got tired of asking clients “which one?” so I built Arcto.</h1>
-              <p className="text-lg leading-relaxed mb-5">Arcto is a web app where a designer sends their client one link. The client looks through the options, leaves notes right on the artwork, and approves the one they want.</p>
-              <p className="text-lg leading-relaxed">I designed it and built it by myself in React and Supabase. It’s in early access now, with a few friends testing it.</p>
+              <p className="text-lg text-stone-700 leading-relaxed mb-5">Arcto is a web app where a designer sends their client one link. The client looks through the options, leaves notes right on the artwork, and approves the one they want.</p>
+              <p className="text-lg text-stone-700 leading-relaxed">I designed it and built it by myself in React and Supabase. It’s in early access now, with a few friends testing it.</p>
             </div>
-            <div className="text-stone-900">
-              <TapedPrint imageSrc={reviewShot} tiltAngle={1.8} tapeColor="yellow" altText="Arcto’s review screen: a poster with two numbered comment pins, the comments listed on the right, and a Send feedback button" />
-              <HandNote className="text-3xl text-white mt-7 ml-[8%] -rotate-2">clients tap the artwork to leave a note exactly where they mean it</HandNote>
+            <div>
+              <TapedPrint canEnlarge imageSrc={reviewShot} tiltAngle={1} tapeColor="yellow" altText="Arcto’s review screen: a poster with two numbered comment pins, the comments listed on the right, and a Send feedback button" />
+              <HandNote className="text-3xl text-[#3156ff] mt-7 ml-[8%] -rotate-2">clients tap the artwork to leave a note exactly where they mean it</HandNote>
             </div>
           </div>
         </div>
@@ -69,6 +74,41 @@ export default function ArctoPage() {
             <figcaption className="font-[family-name:var(--font-hand)] text-[1.75rem] leading-[1.1] text-brand-700 pt-4">an early tester, after a couple of weeks using it with her team</figcaption>
             <span aria-hidden="true" className="absolute -top-3.5 left-[36%] h-7 w-28 -rotate-3 bg-[#ffc740]/90" />
           </figure>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className={`${pageWrap} py-16 md:py-24`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.45fr] gap-4 lg:gap-16 mb-14">
+            <h2 className={sectionHeading}>What the client sees</h2>
+            <p className={bodyText}>Their link opens to a page with all of their projects, sorted by what needs an answer. When they open a design, the options are side by side and each one has a button to choose it.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_250px] gap-10 lg:gap-14 items-center">
+            <BrowserFrame tapeColor="yellow" img={{ src: reviewOptions, alt: 'The client’s review page, with three design options and a Choose this one button under each' }} />
+            <div className="max-w-[250px] mx-auto w-full">
+              <TapedPrint canEnlarge imageSrc={clientPortal} tiltAngle={1.6} tapeColor="pink" captionText="everything they’ve been sent" altText="The client’s projects page on a phone, grouped into needs your approval, being revised and approved" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-stone-100">
+        <div className={`${pageWrap} py-16 md:py-24`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.45fr] gap-4 lg:gap-16 mb-14">
+            <h2 className={sectionHeading}>What the designer sees</h2>
+            <p className={bodyText}>The dashboard starts with what needs their attention, then what’s due and which clients they’re still waiting on. Each design keeps its rounds and history together, so they can look back at what a client asked for and when.</p>
+          </div>
+          {/* Column widths match the image shapes, so both end level */}
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.19fr] gap-10 md:gap-8 items-start">
+            <div>
+              <BrowserFrame tapeColor="pink" img={{ src: dashboardShot, alt: 'The designer’s dashboard, with next steps, upcoming due dates, recent activity and a list of designs' }} />
+              <HandNote className="text-[1.75rem] text-brand-700 mt-5">the first page a designer sees when they sign in</HandNote>
+            </div>
+            <div>
+              <BrowserFrame tapeColor="blue" img={{ src: roundsShot, alt: 'One design’s page, with round 2 and its comments, round 1 below it, and a history of when the client opened it and asked for changes' }} />
+              <HandNote className="text-[1.75rem] text-brand-700 mt-5">every round and comment for one design</HandNote>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -98,8 +138,8 @@ export default function ArctoPage() {
             <p className={bodyText}>I added it because it takes a step away instead of adding one. The client fills out a short form, and the designer gets the wording, the date and where it’s going in one place before they start.</p>
           </div>
           <div>
-            <TapedPrint imageSrc={requestForm} tiltAngle={-2} tapeColor="blue" className="w-[56%] max-w-[310px]" altText="The client’s request form: what do you need, what is it for, and details" />
-            <TapedPrint imageSrc={requestInbox} tiltAngle={1.4} captionText="the client asks, and the designer says yes or no" className="w-[78%] ml-auto -mt-[30%]" altText="The same request in the designer’s inbox, with Accept and Decline buttons" />
+            <TapedPrint canEnlarge imageSrc={requestForm} tiltAngle={-2} tapeColor="blue" className="w-[56%] max-w-[310px]" altText="The client’s request form: what do you need, what is it for, and details" />
+            <TapedPrint canEnlarge imageSrc={requestInbox} tiltAngle={1.4} captionText="the client asks, and the designer says yes or no" className="w-[78%] ml-auto -mt-[30%]" altText="The same request in the designer’s inbox, with Accept and Decline buttons" />
           </div>
         </div>
       </section>

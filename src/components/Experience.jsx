@@ -5,7 +5,7 @@ const jobHistory = [
     companyName: "Campaign Nucleus",
     jobDates: "2023 to now",
     jobSummary:
-      "I design and build features for a political tech platform, from the first Figma file through production. I redesigned how organizers create and track their events, working closely with our support team and customer reps. I also do code reviews for my peers PRs.",
+      "I design and build features for a political tech platform, from the first Figma file through production. I redesigned how organizers create and track their events, working closely with our support team and customer reps. I also do code reviews for my peers’ PRs.",
   },
   {
     companyName: "BackIt",
