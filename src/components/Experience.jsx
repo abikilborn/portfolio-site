@@ -1,65 +1,59 @@
+import { HandNote } from "@/components/TapedPrint";
 
 const jobHistory = [
   {
-    dates: '2023 – Present',
-    role: 'Front-End Developer & UX/UI Designer',
-    company: 'Campaign Nucleus',
-    desc: 'Building and designing features for a political tech platform. Responsibilities span <strong class="text-stone-900 font-semibold">frontend development</strong>, <strong class="text-stone-900 font-semibold">UX/UI design in Figma</strong>, and full-cycle delivery from concept through production. Part of a fast-moving team where I owned both design and implementation.',
-    tags: ['Vue 2 + 3', 'Figma', 'TailwindCSS', 'Storybook', 'Cypress', 'JavaScript', 'Code Reviews', 'RESTful APIs'],
+    companyName: "Campaign Nucleus",
+    jobDates: "2023 to now",
+    jobSummary:
+      "I design and build features for a political tech platform, from the first Figma file through production. I redesigned how organizers create and track their events, working closely with our support team and customer reps. I also do code reviews for my peers PRs.",
   },
   {
-    dates: '2022 – 2023',
-    role: 'Front-End Developer & UX/UI Designer',
-    company: 'BackIt',
-    desc: 'Joined an early-stage startup to build the product UI from the ground up. Worked across the full front-end while <strong class="text-stone-900 font-semibold">owning all design systems and user flows</strong>. Designing in the morning and building in the afternoon.',
-    tags: ['Vue 2 + 3', 'Figma', 'TailwindCSS', 'JavaScript', 'RESTful APIs'],
+    companyName: "BackIt",
+    jobDates: "2022 to 2023",
+    jobSummary:
+      "I joined an early startup to build the product’s interface from the ground up, and I owned the design system and user flows.",
   },
   {
-    dates: '2020 – 2022',
-    role: 'Front-End Developer & UX/UI Designer',
-    company: 'Veedback',
-    desc: 'First professional role! I developed core skills and discovered the power of doing both design and development. Contributed to a <strong class="text-stone-900 font-semibold">video feedback platform</strong> in Vue while growing into UX research and UI design responsibilities.',
-    tags: ['Vue 2 + 3', 'Figma', 'TailwindCSS', 'JavaScript', 'RESTful APIs'],
+    companyName: "Veedback",
+    jobDates: "2020 to 2022",
+    jobSummary:
+      "My first professional role, on a video feedback platform. This is where I found out I could do both design and development.",
   },
-]
+];
 
 export default function Experience() {
   return (
-    <div id="work" className="bg-white border-y border-stone-200">
-      <div className="max-w-[1100px] mx-auto px-6 md:px-8 py-20">
+    <section id="work" className="bg-white">
+      <div className="max-w-[1100px] mx-auto px-6 md:px-8 py-14 md:py-18">
+        <h2 className="font-[family-name:var(--font-display)] text-[1.65rem] md:text-[2.1rem] leading-tight mb-2">
+          Six years of doing both design and development
+        </h2>
+        <p className="text-[1.06rem] text-stone-700 mb-3">
+          Front-End Developer & UX/UI Designer at all three companies
+        </p>
+        <HandNote className="text-3xl text-brand-700 mb-8">
+          just in case AI explodes, I know what I’m doing
+        </HandNote>
 
-        {/* Header */}
-        <div className="mb-10">
-          <h2 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl font-bold tracking-tight">
-            Where I've shipped
-          </h2>
-          <p className="text-stone-500 text-[0.95rem] mt-2 max-w-md leading-relaxed">
-            6 years across startups doing both development and design. Going from Figma all the way to production.
-          </p>
-        </div>
-
-        {/* Table */}
-        <div className="divide-y divide-stone-200">
-          {jobHistory.map((job) => (
-            <div key={job.company} className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-8 py-8">
-              <div className="pt-0.5">
-                <p className="text-[0.78rem] font-medium text-stone-400 tracking-wide">{job.dates}</p>
-              </div>
-              <div>
-                <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight mb-0.5">{job.company}</h3>
-                <p className="text-sm text-stone-500 mb-3">{job.role}</p>
-                <p className="text-sm text-stone-500 leading-relaxed max-w-lg" dangerouslySetInnerHTML={{ __html: job.desc }} />
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {job.tags.map(t => (
-                    <span key={t} className="text-[0.68rem] font-medium text-stone-500 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-md">{t}</span>
-                  ))}
-                </div>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-[1.7fr_1fr_1fr] gap-7 md:gap-11">
+          {jobHistory.map((jobEntry) => (
+            <div
+              key={jobEntry.companyName}
+              className="border-t-2 border-stone-900 pt-4"
+            >
+              <h3 className="font-[family-name:var(--font-display)] text-xl mb-0.5">
+                {jobEntry.companyName}
+              </h3>
+              <p className="text-[0.94rem] text-stone-600 mb-2.5">
+                {jobEntry.jobDates}
+              </p>
+              <p className="text-stone-700 leading-relaxed">
+                {jobEntry.jobSummary}
+              </p>
             </div>
           ))}
         </div>
-
       </div>
-    </div>
-  )
+    </section>
+  );
 }

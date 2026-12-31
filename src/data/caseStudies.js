@@ -26,4 +26,12 @@ import eventSetup from './studies/eventSetup'
 
 export const caseStudies = [eventSetup, events]
 
+// "Next case study" order, same as the homepage. Arcto has its own page.
+const studyOrder = ['event-setup-redesign', 'arcto', 'events-redesign']
+
+export function getNextPath(currentSlug) {
+  const nextIndex = (studyOrder.indexOf(currentSlug) + 1) % studyOrder.length
+  return `/work/${studyOrder[nextIndex]}`
+}
+
 export const getCaseStudy = (slug) => caseStudies.find((c) => c.slug === slug)

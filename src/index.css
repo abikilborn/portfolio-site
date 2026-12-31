@@ -3,6 +3,7 @@
 @theme {
   --font-display: "Manrope", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-hand: "Nanum Pen Script", cursive;
 
   /* Cool gray neutrals */
   --color-stone-50: #f4f6f8;
@@ -42,30 +43,33 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Skills marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.taped-print,
+.photo-print {
+  box-shadow: 0 1px 2px rgba(16, 20, 24, 0.32), 0 9px 20px rgba(16, 20, 24, 0.17);
 }
-.animate-marquee {
-  animation: marquee 70s linear infinite;
+
+/* Tilted prints: straighten on hover */
+.taped-print {
+  position: relative;
+  transform: rotate(var(--tilt-angle, 0deg));
+  transition: transform 0.25s ease;
 }
-.animate-marquee:hover {
-  animation-play-state: paused;
+.taped-print:hover {
+  transform: rotate(0deg) scale(1.02);
+  z-index: 5;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
+  .taped-print {
+    transition: none;
   }
+}
+
+.book-spine {
+  box-shadow: inset 10px 0 0 rgba(0, 0, 0, 0.12), inset -10px 0 0 rgba(0, 0, 0, 0.12);
 }
 
 /* Manrope headings: tight and heavy */
 [class*="--font-display"] {
   letter-spacing: -0.03em;
   font-weight: 700;
-}
-
-/* Hard offset shadow used on featured screenshots */
-.offset-shadow {
-  box-shadow: 10px 10px 0 var(--color-brand-100);
 }
